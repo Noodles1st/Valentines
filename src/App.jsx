@@ -36,8 +36,8 @@ function App() {
           <>
             <button
               onClick={() => {
-               setYesPressed(false)
-               setNoCount(0)
+                setYesPressed(false);
+                setNoCount(0);
               }}
               aria-label="Go back"
               className="absolute left-4 top-4 text-2xl"
@@ -52,6 +52,16 @@ function App() {
           </>
         ) : (
           <>
+            <button
+              onClick={() => {
+                setYesPressed(false);
+                setNoCount(0);
+              }}
+              aria-label="Go back"
+              className="absolute left-4 top-4 text-2xl"
+            >
+              ←
+            </button>
             <img
               className="block h-[200px] mx-auto"
               src="https://media.tenor.com/ke7Tc79govIAAAAi/rizz.gif"
