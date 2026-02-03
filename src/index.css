@@ -1,0 +1,74 @@
+@import "tailwindcss";
+/* ...existing code... */
+body {
+  /* cupid arrow cursor (hotspot near tip at 22,12). fallback to default */
+  cursor:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 24 24'><g stroke='%23000' stroke-width='0.8' fill='none' stroke-linecap='round' stroke-linejoin='round'><line x1='1' y1='12' x2='17' y2='12'/><polygon points='17,8 23,12 17,16' fill='%23000'/></g><path d='M17 6c0-1.7-1.4-3-3-3-1.1 0-2 .7-2.5 1.6C11.5 3.7 10.6 3 9.5 3 7.9 3 6.5 4.3 6.5 6 6.5 9.5 12 11.5 12 11.5s5-2 5-5.5z' fill='%23ff5aa5'/><rect x='0' y='11' width='4' height='2' rx='0.5' fill='%23000' /></svg>")
+      23 12,
+    auto;
+}
+
+/* ensure default pointer on buttons, switch to heart on hover */
+button,
+.btn,
+input[type="button"],
+input[type="submit"],
+a.button {
+  cursor: pointer;
+}
+button:hover,
+.btn:hover,
+input[type="button"]:hover,
+input[type="submit"]:hover,
+a.button:hover {
+  /* heart cursor (hotspot at 12,6). fallback to pointer */
+  cursor:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 24 24'><path fill='%23ff69b4' d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 6.01 4.01 4 6.5 4c1.74 0 3.41.81 4.5 2.09C12.09 4.81 13.76 4 15.5 4 18 4 20 6.01 20 8.5c0 3.78-3.4 6.86-8.55 11.53L12 21.35z'/></svg>")
+      12 6,
+    pointer;
+  /* ...existing code... */
+}
+/* heart rain */
+.heart-rain {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0; /* behind content */
+}
+
+.heart {
+  position: absolute;
+  top: -8vh;
+  width: 28px;
+  height: 28px;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%23ff5aa5' d='M12 21s-8-5.4-8-10.2S7.2 3 12 7.1 20 3 20 10.8 12 21 12 21z'/></svg>");
+  background-size: contain;
+  background-repeat: no-repeat;
+  opacity: 0.95;
+  transform-origin: center;
+  /* use CSS variables set inline: --delay, --dur, --s */
+  animation: fall var(--dur, 8s) linear var(--delay, 0s) infinite;
+}
+
+/* simple fall + spin + slight horizontal drift */
+@keyframes fall {
+  0% {
+    transform: translateY(-10vh) translateX(0) rotate(0) scale(var(--s, 1));
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(50vh) translateX(20px) rotate(180deg)
+      scale(var(--s, 1));
+  }
+  100% {
+    transform: translateY(110vh) translateX(-20px) rotate(360deg)
+      scale(var(--s, 1));
+    opacity: 0.95;
+  }
+}
+
+/* ...existing code... */
